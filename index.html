@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Self-Assessment Antropometri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#EFF5F7;
+    --surface:#FFFFFF;
+    --surface-alt:#F4F8FA;
+    --border:#E1EAEE;
+    --border-soft:#EBF2F5;
+    --primary:#00A19A;
+    --primary-dark:#00857F;
+    --primary-soft:#00A19A17;
+    --accent:#FF7A50;
+    --accent-soft:#FF7A501a;
+    --amber:#F5A623;
+    --amber-soft:#F5A6231f;
+    --text:#16232B;
+    --text-dim:#5C7078;
+    --text-faint:#93A4AB;
+    --danger:#E5484D;
+    --danger-soft:#E5484D1a;
+    --good:#1FA97C;
+    --good-soft:#1FA97C17;
+    --shadow-card:0 1px 2px rgba(16,45,50,.04), 0 10px 24px -14px rgba(16,45,50,.14);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(900px 420px at 90% -8%, #00A19A14 0%, transparent 60%),
+      radial-gradient(700px 380px at -8% 105%, #FF7A5010 0%, transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+    padding:24px 18px 60px;
+  }
+  .wrap{max-width:1180px;margin:0 auto;}
+
+  /* ---- Header ---- */
+  header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    gap:16px;
+    margin-bottom:20px;
+    padding-bottom:18px;
+    border-bottom:1px solid var(--border);
+  }
+  .eyebrow{
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:11.5px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--primary);
+    margin:0 0 6px;
+  }
+  h1{
+    font-family:'Poppins',sans-serif;
+    font-size:26px;
+    font-weight:600;
+    margin:0;
+    letter-spacing:-.01em;
+    color:var(--text);
+  }
+  h1 span{color:var(--primary);}
+  .sub{color:var(--text-dim);font-size:13.5px;margin-top:6px;max-width:520px;line-height:1.55;}
+  .kunjungan-badge{
+    font-family:'Inter',sans-serif;
+    font-size:11.5px;
+    font-weight:500;
+    color:var(--text-dim);
+    background:var(--surface);
+    border:1px solid var(--border);
+    box-shadow:var(--shadow-card);
+    padding:9px 16px;
+    border-radius:12px;
+    text-align:right;
+  }
+  .kunjungan-badge b{color:var(--accent);font-size:18px;display:block;font-family:'Poppins',sans-serif;}
+
+  /* ---- layout ---- */
+  .grid{
+    display:grid;
+    grid-template-columns: 1.15fr .85fr;
+    gap:18px;
+  }
+  @media (max-width:900px){ .grid{grid-template-columns:1fr;} }
+
+  .card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:20px 22px;
+    box-shadow:var(--shadow-card);
+  }
+  .card + .card{margin-top:16px;}
+  .card-title{
+    font-family:'Poppins',sans-serif;
+    font-size:14.5px;
+    font-weight:600;
+    color:var(--text);
+    margin:0 0 4px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .card-title small{
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:10px;
+    color:var(--primary);
+    letter-spacing:.06em;
+    background:var(--primary-soft);
+    padding:2px 8px;
+    border-radius:20px;
+    text-transform:uppercase;
+  }
+  .card-desc{color:var(--text-dim);font-size:12.5px;margin:0 0 16px;line-height:1.55;}
+
+  /* form fields */
+  .field-row{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:12px;}
+  .field-row.cols-3{grid-template-columns:repeat(3,1fr);}
+  .field-row.cols-4{grid-template-columns:repeat(4,1fr);}
+  @media (max-width:520px){ .field-row.cols-3,.field-row.cols-4{grid-template-columns:repeat(2,1fr);} }
+  label{
+    font-size:11.5px;
+    color:var(--text-dim);
+    display:block;
+    margin-bottom:5px;
+    font-family:'Inter',sans-serif;
+    font-weight:500;
+  }
+  input[type=text],input[type=number],input[type=date]{
+    width:100%;
+    background:var(--surface-alt);
+    border:1.5px solid var(--border);
+    border-radius:10px;
+    padding:9px 10px;
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    font-weight:500;
+    font-size:13.5px;
+    outline:none;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  input:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft);}
+  .unit-field{position:relative;}
+  .unit-field span.unit{
+    position:absolute;right:10px;top:31px;
+    font-size:11px;color:var(--text-faint);
+    font-family:'Inter',sans-serif;
+    pointer-events:none;
+  }
+
+  .seg{display:flex;gap:8px;margin-bottom:12px;}
+  .seg button{
+    flex:1;
+    background:var(--surface-alt);
+    border:1.5px solid var(--border);
+    color:var(--text-dim);
+    padding:9px;
+    border-radius:10px;
+    font-family:'Inter',sans-serif;
+    font-weight:500;
+    font-size:12.5px;
+    cursor:pointer;
+    transition:all .15s;
+  }
+  .seg button.active{
+    border-color:var(--primary);
+    color:var(--primary-dark);
+    background:var(--primary-soft);
+  }
+
+  .section-label{
+    font-family:'Inter',sans-serif;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:18px 0 10px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .section-label::after{content:'';flex:1;height:1px;background:var(--border-soft);}
+  .section-label:first-child{margin-top:0;}
+
+  .save-btn{
+    width:100%;
+    margin-top:6px;
+    background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+    border:none;
+    color:#ffffff;
+    font-family:'Poppins',sans-serif;
+    font-weight:600;
+    font-size:14px;
+    padding:14px;
+    border-radius:12px;
+    cursor:pointer;
+    letter-spacing:.01em;
+    box-shadow:0 8px 18px -6px #00A19A66;
+    transition:filter .15s, transform .1s;
+  }
+  .save-btn:hover{filter:brightness(1.05);}
+  .save-btn:active{transform:scale(.99);}
+  .hint{font-size:11px;color:var(--text-faint);text-align:center;margin-top:9px;}
+
+  /* ---- results / vitals ---- */
+  .vital{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:13px 0;
+    border-bottom:1px solid var(--border-soft);
+  }
+  .vital:last-child{border-bottom:none;}
+  .vital-name{font-size:12.5px;color:var(--text-dim);font-weight:500;}
+  .vital-name small{display:block;color:var(--text-faint);font-size:10px;margin-top:2px;font-weight:400;}
+  .vital-val{
+    font-family:'Poppins',sans-serif;
+    font-size:19px;
+    font-weight:600;
+    color:var(--text);
+    display:flex;align-items:baseline;gap:6px;
+  }
+  .vital-val .u{font-size:11px;color:var(--text-faint);font-weight:400;font-family:'Inter',sans-serif;}
+  .delta{
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:11px;
+    padding:3px 8px;
+    border-radius:20px;
+    margin-left:8px;
+  }
+  .delta.down{background:var(--good-soft);color:var(--good);}
+  .delta.up{background:var(--accent-soft);color:var(--accent);}
+  .delta.flat{background:var(--surface-alt);color:var(--text-faint);}
+
+  .badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;}
+  .badge{
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:10.5px;
+    padding:5px 11px;
+    border-radius:20px;
+    border:1.5px solid var(--border);
+    color:var(--text-dim);
+  }
+  .badge.status-normal{border-color:var(--good);color:var(--good);background:var(--good-soft);}
+  .badge.status-warn{border-color:var(--amber);color:#B5750E;background:var(--amber-soft);}
+  .badge.status-alert{border-color:var(--danger);color:var(--danger);background:var(--danger-soft);}
+
+  .mini-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px;}
+  .mini{
+    background:var(--surface-alt);
+    border:1px solid var(--border-soft);
+    border-radius:10px;
+    padding:9px 8px;
+    text-align:center;
+  }
+  .mini .lbl{font-size:9.5px;color:var(--text-faint);font-family:'Inter',sans-serif;text-transform:uppercase;letter-spacing:.05em;font-weight:600;}
+  .mini .val{font-family:'Poppins',sans-serif;font-size:14px;color:var(--text);margin-top:4px;font-weight:600;}
+
+  /* history table */
+  table{width:100%;border-collapse:collapse;font-size:12.5px;}
+  th{
+    text-align:left;
+    font-family:'Inter',sans-serif;
+    font-size:10.5px;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:.04em;
+    color:var(--text-faint);
+    padding:8px 8px;
+    border-bottom:1.5px solid var(--border);
+  }
+  td{padding:10px 8px;border-bottom:1px solid var(--border-soft);color:var(--text-dim);}
+  tr:last-child td{border-bottom:none;}
+  td.num{font-family:'Inter',sans-serif;font-weight:600;color:var(--text);}
+  .del-btn{
+    background:none;border:1.5px solid var(--border);color:var(--text-faint);
+    border-radius:8px;padding:4px 9px;cursor:pointer;font-size:11px;font-family:'Inter',sans-serif;
+    transition:all .15s;
+  }
+  .del-btn:hover{border-color:var(--danger);color:var(--danger);background:var(--danger-soft);}
+
+  .empty-state{
+    text-align:center;color:var(--text-faint);font-size:12.5px;
+    padding:26px 10px;border:1.5px dashed var(--border);border-radius:12px;
+  }
+
+  svg text{font-family:'Inter',sans-serif;}
+  .toast{
+    position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:var(--text);border:none;color:#ffffff;
+    padding:12px 22px;border-radius:12px;font-size:13px;font-family:'Inter',sans-serif;font-weight:500;
+    opacity:0;pointer-events:none;transition:all .25s;
+    box-shadow:0 12px 30px -8px rgba(22,35,43,.4);
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  ::-webkit-scrollbar{height:6px;width:6px;}
+  ::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px;}
+
+  /* ---- template selector ---- */
+  .tpl-card{margin-bottom:16px;}
+  .tpl-row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;}
+  @media (max-width:760px){ .tpl-row{grid-template-columns:repeat(2,1fr);} }
+  .tpl-btn{
+    position:relative;
+    text-align:left;
+    background:var(--surface-alt);
+    border:1.5px solid var(--border);
+    border-left:4px solid var(--tpl-color, var(--border));
+    border-radius:12px;
+    padding:11px 12px;
+    cursor:pointer;
+    transition:border-color .15s, background .15s, transform .1s;
+    font-family:'Inter',sans-serif;
+  }
+  .tpl-btn:hover{background:#ffffff;transform:translateY(-1px);box-shadow:var(--shadow-card);}
+  .tpl-btn.active{background:#ffffff;box-shadow:0 0 0 1.5px var(--tpl-color, var(--border)) inset, var(--shadow-card);}
+  .tpl-btn .tpl-name{
+    display:block;font-family:'Poppins',sans-serif;font-weight:600;
+    font-size:12.5px;color:var(--text);margin-bottom:2px;
+  }
+  .tpl-btn .tpl-imt{
+    display:block;font-family:'Inter',sans-serif;font-size:10.5px;font-weight:500;
+    color:var(--tpl-color, var(--text-faint));
+  }
+  .tpl-note{font-size:11px;color:var(--text-faint);margin:10px 2px 0;}
+
+  /* ---- about / purpose panel ---- */
+  .about-card{margin-bottom:16px;}
+  .about-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  @media (max-width:820px){ .about-grid{grid-template-columns:repeat(2,1fr);} }
+  .about-item{padding-left:12px;border-left:3px solid var(--primary);}
+  .about-item .about-label{
+    font-family:'Inter',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.05em;
+    text-transform:uppercase;color:var(--primary-dark);margin-bottom:6px;
+  }
+  .about-item p{margin:0;font-size:12.5px;line-height:1.6;color:var(--text-dim);}
+
+  /* ---- clinical note & theory ---- */
+  .clinical-note{
+    background:var(--surface-alt);
+    border:1px solid var(--border);
+    border-left:4px solid var(--primary);
+    border-radius:12px;
+    padding:16px 18px;
+    font-size:13px;
+    line-height:1.65;
+    color:var(--text);
+  }
+  .clinical-note .signature{
+    display:block;margin-top:12px;font-family:'Inter',sans-serif;font-style:italic;
+    font-size:11px;color:var(--text-faint);
+  }
+  .clinical-note ul{margin:10px 0 0;padding-left:18px;}
+  .clinical-note li{margin-bottom:5px;color:var(--text-dim);}
+  .clinical-note b{color:var(--primary-dark);font-weight:700;}
+  .clinical-note.tier-normal{border-left-color:var(--good);}
+  .clinical-note.tier-warn{border-left-color:var(--amber);}
+  .clinical-note.tier-alert{border-left-color:var(--danger);}
+
+  .theory-list{margin-top:16px;}
+  details.theory{
+    background:var(--surface-alt);
+    border:1px solid var(--border-soft);
+    border-radius:12px;
+    margin-bottom:8px;
+    overflow:hidden;
+  }
+  details.theory summary{
+    list-style:none;
+    cursor:pointer;
+    padding:13px 14px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-family:'Poppins',sans-serif;
+    font-size:13px;
+    font-weight:600;
+    color:var(--text);
+  }
+  details.theory summary::-webkit-details-marker{display:none;}
+  details.theory summary::after{
+    content:'+';
+    font-family:'Inter',sans-serif;
+    color:var(--primary);
+    font-size:17px;
+    font-weight:600;
+    transition:transform .15s;
+  }
+  details.theory[open] summary::after{content:'–';}
+  details.theory .theory-body{
+    padding:0 14px 14px;
+    font-size:12.5px;
+    line-height:1.7;
+    color:var(--text-dim);
+  }
+  details.theory .theory-body p{margin:0 0 10px;}
+  details.theory .theory-body p:last-child{margin-bottom:0;}
+  details.theory .theory-body table{margin-top:8px;}
+  details.theory .theory-body th, details.theory .theory-body td{padding:6px 8px;font-size:11.5px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <p class="eyebrow">Poli Gizi · Self-Assessment</p>
+      <h1>Data Pemeriksaan <span>Antropometri</span></h1>
+      <p class="sub">Catat hasil pengukuran tubuh secara mandiri dan pantau perubahannya dari kunjungan ke kunjungan.</p>
+    </div>
+    <div class="kunjungan-badge">
+      KUNJUNGAN KE
+      <b id="visitCounter">1</b>
+    </div>
+  </header>
+
+  <div class="card about-card">
+    <p class="card-title">Tentang Pemeriksaan Ini</p>
+    <div class="about-grid">
+      <div class="about-item">
+        <p class="about-label">Maksud &amp; Tujuan</p>
+        <p>Menilai status gizi dan komposisi tubuh (lemak, otot, distribusi lemak) sebagai dasar skrining risiko gizi lebih/kurang serta risiko metabolik, dan memantau perubahannya dari waktu ke waktu.</p>
+      </div>
+      <div class="about-item">
+        <p class="about-label">Kapan Digunakan</p>
+        <p>Pada kunjungan awal (skrining) di poli gizi, lalu diulang secara berkala pada kunjungan lanjutan untuk mengevaluasi perkembangan status gizi selama program intervensi atau pemantauan rutin.</p>
+      </div>
+      <div class="about-item">
+        <p class="about-label">Oleh Siapa</p>
+        <p>Idealnya dilakukan/didampingi ahli gizi, dietisien, perawat, atau dokter di poli gizi klinik, puskesmas, atau rumah sakit. Versi ini dapat dipakai mandiri sebagai catatan self-assessment sebelum atau di antara sesi konsultasi resmi.</p>
+      </div>
+      <div class="about-item">
+        <p class="about-label">Standar &amp; Metode</p>
+        <p>Pengukuran dasar mengacu klasifikasi IMT Kemenkes RI dan ambang lingkar perut Asia-Pasifik; komposisi tubuh diestimasi dengan prinsip Bioelectrical Impedance Analysis (BIA); kebutuhan energi basal memakai persamaan Mifflin–St Jeor.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card tpl-card">
+    <p class="card-title">Contoh Tipikal <small>ISI CEPAT SEBELUM INPUT DATA ASLI</small></p>
+    <p class="card-desc">Pilih salah satu profil untuk mengisi form dengan nilai tipikal per tingkatan, lalu sesuaikan dengan angka pengukuran sesungguhnya.</p>
+    <div class="tpl-row" id="tplRow"></div>
+    <p class="tpl-note">Nilai bersifat ilustratif untuk latihan pengisian, bukan data pasien sungguhan.</p>
+  </div>
+
+  <div class="grid">
+    <!-- LEFT: FORM -->
+    <div>
+      <div class="card">
+        <p class="card-title">Data Diri &amp; Tanggal <small>WAJIB DIISI</small></p>
+        <div class="field-row cols-3">
+          <div>
+            <label for="nama">Nama</label>
+            <input type="text" id="nama" placeholder="Nama lengkap">
+          </div>
+          <div>
+            <label for="tanggal">Tanggal</label>
+            <input type="date" id="tanggal">
+          </div>
+          <div>
+            <label for="usia">Usia (tahun)</label>
+            <input type="number" id="usia" placeholder="25">
+          </div>
+        </div>
+        <label>Jenis kelamin</label>
+        <div class="seg" id="genderSeg">
+          <button data-g="L" class="active">Laki-laki</button>
+          <button data-g="P">Perempuan</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="card-title">Pengukuran Dasar</p>
+        <p class="card-desc">Tinggi, berat, dan lingkar tubuh — dasar perhitungan IMT &amp; BMR.</p>
+        <div class="field-row cols-3">
+          <div class="unit-field">
+            <label for="tinggi">Tinggi Badan</label>
+            <input type="number" id="tinggi" placeholder="170" step="0.1">
+            <span class="unit">cm</span>
+          </div>
+          <div class="unit-field">
+            <label for="berat">Berat Badan</label>
+            <input type="number" id="berat" placeholder="76.0" step="0.1">
+            <span class="unit">kg</span>
+          </div>
+          <div class="unit-field">
+            <label for="lingkarPerut">Lingkar Perut</label>
+            <input type="number" id="lingkarPerut" placeholder="94" step="0.1">
+            <span class="unit">cm</span>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="unit-field">
+            <label for="lla">LLA (Lingkar Lengan Atas)</label>
+            <input type="number" id="lla" placeholder="opsional" step="0.1">
+            <span class="unit">cm</span>
+          </div>
+          <div class="unit-field">
+            <label for="bodyAge">Body Age</label>
+            <input type="number" id="bodyAge" placeholder="opsional (dari alat BIA)">
+            <span class="unit">th</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="card-title">Komposisi Tubuh <small>DARI ALAT BIA — OPSIONAL</small></p>
+        <p class="card-desc">Isi jika tersedia hasil dari alat bioelectrical impedance (mis. lemak total, visceral fat).</p>
+        <div class="field-row">
+          <div class="unit-field">
+            <label for="lemakTotal">Lemak Total</label>
+            <input type="number" id="lemakTotal" placeholder="28.1" step="0.1">
+            <span class="unit">%</span>
+          </div>
+          <div class="unit-field">
+            <label for="visceral">Visceral Fat</label>
+            <input type="number" id="visceral" placeholder="10.0" step="0.1">
+            <span class="unit">indeks</span>
+          </div>
+        </div>
+
+        <p class="section-label">Subcutan Fat (%)</p>
+        <div class="field-row cols-4">
+          <div><label for="scWhole">Whole</label><input type="number" id="scWhole" step="0.1"></div>
+          <div><label for="scTrunk">Trunk</label><input type="number" id="scTrunk" step="0.1"></div>
+          <div><label for="scArms">Arms</label><input type="number" id="scArms" step="0.1"></div>
+          <div><label for="scLegs">Legs</label><input type="number" id="scLegs" step="0.1"></div>
+        </div>
+
+        <p class="section-label">Skeletal Muscle (%)</p>
+        <div class="field-row cols-4">
+          <div><label for="skWhole">Whole</label><input type="number" id="skWhole" step="0.1"></div>
+          <div><label for="skTrunk">Trunk</label><input type="number" id="skTrunk" step="0.1"></div>
+          <div><label for="skArms">Arms</label><input type="number" id="skArms" step="0.1"></div>
+          <div><label for="skLegs">Legs</label><input type="number" id="skLegs" step="0.1"></div>
+        </div>
+
+        <button class="save-btn" id="saveBtn">Simpan Hasil Pemeriksaan</button>
+        <p class="hint">Tersimpan otomatis di perangkat ini — riwayat kunjungan tidak hilang saat direfresh.</p>
+      </div>
+    </div>
+
+    <!-- RIGHT: RESULTS -->
+    <div>
+      <div class="card">
+        <p class="card-title">Hasil Perhitungan <small>REAL-TIME</small></p>
+        <div class="vital">
+          <div class="vital-name">IMT (Indeks Massa Tubuh)<small>berat ÷ tinggi²</small></div>
+          <div class="vital-val" id="imtVal">–<span class="u">kg/m²</span></div>
+        </div>
+        <div class="vital">
+          <div class="vital-name">BMR (Basal Metabolic Rate)<small>Mifflin–St Jeor</small></div>
+          <div class="vital-val" id="bmrVal">–<span class="u">kkal</span></div>
+        </div>
+        <div class="vital">
+          <div class="vital-name">Lingkar Perut<small>risiko obesitas sentral</small></div>
+          <div class="vital-val" id="waistVal">–<span class="u">cm</span></div>
+        </div>
+        <div class="badge-row" id="badgeRow"></div>
+      </div>
+
+      <div class="card">
+        <p class="card-title">Perubahan vs Kunjungan Terakhir</p>
+        <p class="card-desc" id="deltaEmptyMsg">Belum ada data kunjungan sebelumnya untuk dibandingkan.</p>
+        <div id="deltaList"></div>
+      </div>
+
+      <div class="card">
+        <p class="card-title">Tren Berat &amp; IMT</p>
+        <div id="chartArea"><div class="empty-state">Grafik akan muncul setelah 2+ kunjungan tersimpan.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px;">
+    <p class="card-title">Kajian &amp; Interpretasi Klinis <small>EDUKASI — BUKAN DIAGNOSIS</small></p>
+    <p class="card-desc">Ringkasan hasil disusun dalam gaya catatan klinis untuk membantu memahami makna tiap parameter. Ini bersifat edukatif umum, bukan pengganti pemeriksaan dan konsultasi dengan dokter atau ahli gizi.</p>
+    <div class="clinical-note" id="clinicalNote">
+      Lengkapi tinggi, berat, dan usia untuk melihat ringkasan interpretasi.
+    </div>
+
+    <div class="theory-list">
+      <details class="theory">
+        <summary>Indeks Massa Tubuh (IMT)</summary>
+        <div class="theory-body">
+          <p>IMT merupakan parameter skrining status gizi lini pertama, diperoleh dari rasio berat badan (kg) terhadap kuadrat tinggi badan (m²). Parameter ini praktis dan tidak invasif, namun tidak membedakan proporsi massa lemak dan massa otot — sehingga pada individu dengan massa otot besar, IMT dapat overestimate status gizi.</p>
+          <table style="width:100%;">
+            <tr><th>Kategori (Kemenkes RI)</th><th>Batas IMT</th></tr>
+            <tr><td>Kurus, berat kurang</td><td class="num">&lt; 17,0</td></tr>
+            <tr><td>Kurus, ringan</td><td class="num">17,0 – 18,4</td></tr>
+            <tr><td>Normal</td><td class="num">18,5 – 25,0</td></tr>
+            <tr><td>Gemuk, ringan</td><td class="num">25,1 – 27,0</td></tr>
+            <tr><td>Gemuk, berat</td><td class="num">&gt; 27,0</td></tr>
+          </table>
+        </div>
+      </details>
+
+      <details class="theory">
+        <summary>Basal Metabolic Rate (BMR)</summary>
+        <div class="theory-body">
+          <p>BMR menggambarkan jumlah energi minimal yang dibutuhkan tubuh dalam kondisi istirahat total untuk menjalankan fungsi vital dasar — respirasi, sirkulasi, dan kerja seluler. Estimasi pada aplikasi ini menggunakan persamaan Mifflin–St Jeor, yang secara klinis dianggap lebih akurat dibanding Harris–Benedict pada populasi dewasa umum.</p>
+          <p>BMR menjadi dasar perhitungan kebutuhan energi total harian (Total Energy Expenditure) setelah dikalikan faktor aktivitas fisik. Nilai ini bukan target kalori harian, melainkan kebutuhan energi dasar saat tubuh benar-benar istirahat.</p>
+        </div>
+      </details>
+
+      <details class="theory">
+        <summary>Lemak Tubuh Total (Body Fat %)</summary>
+        <div class="theory-body">
+          <p>Persentase lemak tubuh menggambarkan proporsi jaringan adiposa terhadap berat badan total, diukur melalui bioelectrical impedance analysis (BIA). Berbeda dengan IMT, parameter ini mencerminkan komposisi tubuh secara lebih langsung.</p>
+          <table style="width:100%;">
+            <tr><th>Kategori</th><th>Laki-laki</th><th>Perempuan</th></tr>
+            <tr><td>Rendah / atletis</td><td class="num">&lt; 14%</td><td class="num">&lt; 21%</td></tr>
+            <tr><td>Sehat / bugar</td><td class="num">14 – 20%</td><td class="num">21 – 28%</td></tr>
+            <tr><td>Dapat diterima</td><td class="num">21 – 25%</td><td class="num">29 – 33%</td></tr>
+            <tr><td>Berlebih</td><td class="num">&gt; 25%</td><td class="num">&gt; 33%</td></tr>
+          </table>
+        </div>
+      </details>
+
+      <details class="theory">
+        <summary>Visceral Fat (Lemak Viseral)</summary>
+        <div class="theory-body">
+          <p>Lemak viseral adalah jaringan lemak yang menyelubungi organ dalam rongga abdomen (hati, pankreas, usus). Berbeda dengan lemak subkutan, lemak viseral bersifat metabolik aktif dan berkaitan erat dengan resistensi insulin, dislipidemia, dan risiko kardiovaskular — meski pada individu dengan IMT normal sekalipun.</p>
+          <p>Indeks 1–9 umumnya dikategorikan normal, 10–14 tergolong tinggi, dan ≥15 tergolong sangat tinggi sehingga memerlukan perhatian lebih terhadap pola makan dan aktivitas fisik.</p>
+        </div>
+      </details>
+
+      <details class="theory">
+        <summary>Lingkar Perut &amp; Obesitas Sentral</summary>
+        <div class="theory-body">
+          <p>Lingkar perut adalah penanda klinis sederhana untuk obesitas sentral, yang berkorelasi kuat dengan akumulasi lemak viseral. Kriteria Asia-Pasifik menetapkan ambang batas &gt; 90 cm pada laki-laki dan &gt; 80 cm pada perempuan sebagai penanda peningkatan risiko sindrom metabolik.</p>
+        </div>
+      </details>
+
+      <details class="theory">
+        <summary>Massa Otot Rangka (Skeletal Muscle) &amp; Lemak Subkutan</summary>
+        <div class="theory-body">
+          <p>Massa otot rangka berperan penting sebagai cadangan metabolik dan penopang fungsi fisik. Penurunan massa otot yang progresif seiring usia — dikenal sebagai sarkopenia — berkaitan dengan penurunan kekuatan fungsional dan peningkatan risiko jatuh pada usia lanjut.</p>
+          <p>Lemak subkutan (di bawah kulit) secara umum memiliki profil risiko metabolik lebih rendah dibanding lemak viseral, namun distribusi yang dominan di area trunk tetap patut diperhatikan sebagai bagian dari pola distribusi lemak tubuh secara keseluruhan.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px;">
+    <p class="card-title">Riwayat Kunjungan</p>
+    <div style="overflow-x:auto;">
+      <table id="historyTable">
+        <thead>
+          <tr>
+            <th>Kunjungan</th><th>Tanggal</th><th>Usia</th><th>BB (kg)</th><th>TB (cm)</th>
+            <th>IMT</th><th>Lemak (%)</th><th>Visceral</th><th>Perut (cm)</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+      <div id="historyEmpty" class="empty-state">Belum ada riwayat kunjungan tersimpan.</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast">Data pemeriksaan tersimpan.</div>
+
+<script>
+const STORAGE_PREFIX = 'antropometri:';
+let gender = 'L';
+let history = [];
+
+// ---- gender toggle ----
+document.getElementById('genderSeg').addEventListener('click', e=>{
+  const btn = e.target.closest('button');
+  if(!btn) return;
+  document.querySelectorAll('#genderSeg button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  gender = btn.dataset.g;
+  computeLive();
+});
+
+const ids = ['usia','tinggi','berat','lingkarPerut','lla','bodyAge','lemakTotal','visceral',
+  'scWhole','scTrunk','scArms','scLegs','skWhole','skTrunk','skArms','skLegs'];
+ids.forEach(id=>{
+  document.getElementById(id).addEventListener('input', computeLive);
+});
+document.getElementById('tanggal').valueAsDate = new Date();
+
+// ---- typical example templates (illustrative, not real patient data) ----
+const TEMPLATES = [
+  {
+    key:'sangat-sehat', name:'Sangat Sehat', imtLabel:'IMT ~20,9 · Ideal', color:'#1FA97C',
+    data:{ gender:'L', usia:28, tinggi:170, berat:60.5, lingkarPerut:76, lla:27, bodyAge:24,
+      lemakTotal:14.5, visceral:4, scWhole:11.0, scTrunk:13.5, scArms:8.0, scLegs:9.5,
+      skWhole:44.0, skTrunk:46.5, skArms:40.0, skLegs:48.0 }
+  },
+  {
+    key:'sehat', name:'Sehat / Normal', imtLabel:'IMT ~23,0 · Normal', color:'#00A19A',
+    data:{ gender:'L', usia:30, tinggi:170, berat:66.5, lingkarPerut:84, lla:28, bodyAge:30,
+      lemakTotal:20.0, visceral:6, scWhole:16.0, scTrunk:19.0, scArms:12.0, scLegs:14.0,
+      skWhole:38.0, skTrunk:40.0, skArms:35.0, skLegs:42.0 }
+  },
+  {
+    key:'waspada', name:'Waspada', imtLabel:'IMT ~25,9 · Gemuk ringan', color:'#F5A623',
+    data:{ gender:'L', usia:35, tinggi:170, berat:75.0, lingkarPerut:92, lla:30, bodyAge:39,
+      lemakTotal:25.5, visceral:9, scWhole:21.0, scTrunk:25.0, scArms:16.0, scLegs:18.0,
+      skWhole:34.0, skTrunk:35.5, skArms:31.0, skLegs:37.0 }
+  },
+  {
+    key:'berisiko', name:'Berisiko', imtLabel:'IMT ~29,1 · Obesitas I', color:'#FF7A50',
+    data:{ gender:'L', usia:40, tinggi:170, berat:84.0, lingkarPerut:101, lla:32, bodyAge:47,
+      lemakTotal:31.0, visceral:13, scWhole:27.0, scTrunk:32.0, scArms:21.0, scLegs:22.0,
+      skWhole:30.0, skTrunk:31.0, skArms:27.0, skLegs:33.0 }
+  },
+  {
+    key:'tidak-sehat', name:'Tidak Sehat', imtLabel:'IMT ~33,2 · Obesitas II', color:'#E5484D',
+    data:{ gender:'L', usia:45, tinggi:170, berat:96.0, lingkarPerut:112, lla:35, bodyAge:55,
+      lemakTotal:37.5, visceral:18, scWhole:34.0, scTrunk:40.0, scArms:27.0, scLegs:26.0,
+      skWhole:26.0, skTrunk:27.0, skArms:23.0, skLegs:29.0 }
+  },
+];
+
+function renderTemplateRow(){
+  const row = document.getElementById('tplRow');
+  row.innerHTML = '';
+  TEMPLATES.forEach(t=>{
+    const btn = document.createElement('button');
+    btn.className = 'tpl-btn';
+    btn.style.setProperty('--tpl-color', t.color);
+    btn.dataset.key = t.key;
+    btn.innerHTML = `<span class="tpl-name">${t.name}</span><span class="tpl-imt">${t.imtLabel}</span>`;
+    btn.addEventListener('click', ()=> applyTemplate(t));
+    row.appendChild(btn);
+  });
+}
+
+function applyTemplate(t){
+  document.querySelectorAll('.tpl-btn').forEach(b=>b.classList.toggle('active', b.dataset.key === t.key));
+
+  gender = t.data.gender;
+  document.querySelectorAll('#genderSeg button').forEach(b=>{
+    b.classList.toggle('active', b.dataset.g === gender);
+  });
+
+  Object.entries(t.data).forEach(([key,val])=>{
+    if(key === 'gender') return;
+    const el = document.getElementById(key);
+    if(el) el.value = val;
+  });
+
+  computeLive();
+  renderDeltas();
+  showToast(`Template "${t.name}" diterapkan — sesuaikan dengan angka pengukuran sesungguhnya.`);
+}
+
+renderTemplateRow();
+
+function num(id){
+  const v = parseFloat(document.getElementById(id).value);
+  return isNaN(v) ? null : v;
+}
+
+function imtCategory(imt){
+  if(imt < 17.0) return {label:'Kurus (berat kurang)', cls:'status-alert'};
+  if(imt < 18.5) return {label:'Kurus (ringan)', cls:'status-warn'};
+  if(imt <= 25.0) return {label:'Normal', cls:'status-normal'};
+  if(imt <= 27.0) return {label:'Gemuk (ringan)', cls:'status-warn'};
+  return {label:'Gemuk (berat)', cls:'status-alert'};
+}
+
+function waistCategory(waist, g){
+  if(waist == null) return null;
+  const limit = g === 'L' ? 90 : 80;
+  return waist > limit
+    ? {label:'Lingkar perut di atas ambang batas', cls:'status-warn'}
+    : {label:'Lingkar perut normal', cls:'status-normal'};
+}
+
+function visceralCategory(v){
+  if(v == null) return null;
+  if(v < 10) return {label:'normal', tier:'normal'};
+  if(v < 15) return {label:'tinggi', tier:'warn'};
+  return {label:'sangat tinggi', tier:'alert'};
+}
+
+function bodyFatCategory(pct, g){
+  if(pct == null) return null;
+  const bounds = g === 'L' ? [14,20,25] : [21,28,33];
+  if(pct < bounds[0]) return {label:'rendah / cenderung atletis', tier:'normal'};
+  if(pct <= bounds[1]) return {label:'sehat / bugar', tier:'normal'};
+  if(pct <= bounds[2]) return {label:'dapat diterima', tier:'warn'};
+  return {label:'berlebih', tier:'alert'};
+}
+
+function tierRank(tier){ return tier === 'alert' ? 2 : tier === 'warn' ? 1 : 0; }
+
+function composeClinicalNote(){
+  const box = document.getElementById('clinicalNote');
+  const tb = num('tinggi'), bb = num('berat'), usia = num('usia');
+
+  if(!tb || !bb || !usia){
+    box.className = 'clinical-note';
+    box.innerHTML = 'Lengkapi tinggi, berat, dan usia untuk melihat ringkasan interpretasi.';
+    return;
+  }
+
+  const imt = bb / Math.pow(tb/100, 2);
+  const imtCat = imtCategory(imt);
+  const bmr = gender === 'L'
+    ? 10*bb + 6.25*tb - 5*usia + 5
+    : 10*bb + 6.25*tb - 5*usia - 161;
+  const waist = num('lingkarPerut');
+  const waistCat = waistCategory(waist, gender);
+  const visceral = num('visceral');
+  const vCat = visceralCategory(visceral);
+  const bodyFat = num('lemakTotal');
+  const bfCat = bodyFatCategory(bodyFat, gender);
+  const bodyAge = num('bodyAge');
+  const skWhole = num('skWhole');
+
+  // overall severity tier drives the note's accent color
+  let worstTier = 'normal';
+  [imtCat && (imtCat.cls === 'status-normal' ? 'normal' : imtCat.cls === 'status-warn' ? 'warn' : 'alert'),
+   waistCat && (waistCat.cls === 'status-normal' ? 'normal' : 'warn'),
+   vCat && vCat.tier,
+   bfCat && bfCat.tier
+  ].forEach(t=>{ if(t && tierRank(t) > tierRank(worstTier)) worstTier = t; });
+
+  const sapaan = gender === 'L' ? 'Saudara' : 'Saudari';
+  const pronounPossessive = gender === 'L' ? 'nya' : 'nya';
+
+  let p1 = `Berdasarkan hasil pengukuran hari ini, IMT ${sapaan} tercatat <b>${imt.toFixed(1)} kg/m²</b>, tergolong kategori <b>${imtCat.label.toLowerCase()}</b> menurut klasifikasi Kemenkes RI. `;
+  p1 += `Estimasi kebutuhan energi basal (BMR) berada pada <b>${Math.round(bmr)} kkal/hari</b>, yaitu energi minimal yang diperlukan tubuh dalam kondisi istirahat penuh.`;
+
+  let p2 = '';
+  if(waist != null && waistCat){
+    p2 += `Lingkar perut ${waist} cm ${waistCat.cls === 'status-normal' ? 'masih berada dalam batas normal' : 'sudah melampaui ambang batas obesitas sentral untuk jenis kelamin ' + sapaan.toLowerCase()}. `;
+  }
+  if(visceral != null && vCat){
+    p2 += `Indeks lemak viseral sebesar ${visceral} tergolong <b>${vCat.label}</b>${vCat.tier !== 'normal' ? ', yang menandakan perlunya perhatian lebih terhadap risiko metabolik terkait organ dalam' : ''}. `;
+  }
+  if(bodyFat != null && bfCat){
+    p2 += `Proporsi lemak tubuh total ${bodyFat}% berada pada kategori <b>${bfCat.label}</b>. `;
+  }
+  if(bodyAge != null && usia){
+    const diff = bodyAge - usia;
+    if(Math.abs(diff) >= 2){
+      p2 += `Body age hasil pengukuran (${bodyAge} tahun) ${diff > 0 ? 'lebih tua' : 'lebih muda'} ${Math.abs(diff)} tahun dibanding usia kronologis, sejalan dengan gambaran komposisi tubuh di atas. `;
+    }
+  }
+  if(skWhole != null){
+    p2 += `Massa otot rangka keseluruhan tercatat ${skWhole}%, sebagai penopang metabolisme aktif dan fungsi fisik.`;
+  }
+
+  let advice = '';
+  if(worstTier === 'normal'){
+    advice = `<ul>
+      <li>Profil antropometri saat ini tergolong <b>baik</b> — pertahankan pola makan seimbang dan aktivitas fisik teratur.</li>
+      <li>Lakukan pemeriksaan berkala setiap 3–6 bulan untuk memantau konsistensi.</li>
+    </ul>`;
+  } else if(worstTier === 'warn'){
+    advice = `<ul>
+      <li>Terdapat <b>satu atau lebih indikator yang mulai mendekati ambang risiko</b> — disarankan mengevaluasi asupan kalori harian dan meningkatkan aktivitas fisik aerobik.</li>
+      <li>Pertimbangkan konsultasi dengan ahli gizi untuk penyesuaian pola makan sebelum risiko berkembang lebih lanjut.</li>
+    </ul>`;
+  } else {
+    advice = `<ul>
+      <li>Beberapa parameter menunjukkan <b>risiko metabolik yang perlu ditindaklanjuti</b>, khususnya terkait lemak viseral dan/atau obesitas sentral.</li>
+      <li>Disarankan konsultasi lebih lanjut dengan dokter atau ahli gizi klinik untuk evaluasi menyeluruh, termasuk kemungkinan pemeriksaan penunjang (profil lipid, gula darah).</li>
+      <li>Modifikasi gaya hidup — defisit kalori terukur dan aktivitas fisik terstruktur — dapat dimulai secara bertahap dan konsisten.</li>
+    </ul>`;
+  }
+
+  box.className = 'clinical-note tier-' + worstTier;
+  box.innerHTML = `<p style="margin:0 0 8px;">${p1}</p><p style="margin:0;">${p2}</p>${advice}
+    <span class="signature">— Ringkasan edukatif otomatis, disusun dari data self-assessment. Bukan hasil pemeriksaan atau diagnosis dokter.</span>`;
+}
+
+function computeLive(){
+  const tb = num('tinggi'), bb = num('berat'), usia = num('usia');
+  const badges = document.getElementById('badgeRow');
+  badges.innerHTML = '';
+
+  let imt = null;
+  if(tb && bb){
+    imt = bb / Math.pow(tb/100, 2);
+    document.getElementById('imtVal').innerHTML = imt.toFixed(1) + '<span class="u">kg/m²</span>';
+    const cat = imtCategory(imt);
+    const b = document.createElement('span');
+    b.className = 'badge ' + cat.cls;
+    b.textContent = cat.label;
+    badges.appendChild(b);
+  } else {
+    document.getElementById('imtVal').innerHTML = '–<span class="u">kg/m²</span>';
+  }
+
+  let bmr = null;
+  if(tb && bb && usia){
+    bmr = gender === 'L'
+      ? 10*bb + 6.25*tb - 5*usia + 5
+      : 10*bb + 6.25*tb - 5*usia - 161;
+    document.getElementById('bmrVal').innerHTML = Math.round(bmr) + '<span class="u">kkal/hari</span>';
+  } else {
+    document.getElementById('bmrVal').innerHTML = '–<span class="u">kkal</span>';
+  }
+
+  const waist = num('lingkarPerut');
+  document.getElementById('waistVal').innerHTML = (waist ?? '–') + '<span class="u">cm</span>';
+  const wc = waistCategory(waist, gender);
+  if(wc){
+    const b = document.createElement('span');
+    b.className = 'badge ' + wc.cls;
+    b.textContent = wc.label;
+    badges.appendChild(b);
+  }
+
+  composeClinicalNote();
+
+  return {imt, bmr, waist};
+}
+
+function fmtDelta(curr, prev, lowerIsGood=true, decimals=1){
+  if(curr == null || prev == null) return '';
+  const diff = curr - prev;
+  if(Math.abs(diff) < (decimals === 0 ? 1 : 0.05)){
+    return `<span class="delta flat">tetap</span>`;
+  }
+  const goingDown = diff < 0;
+  const good = lowerIsGood ? goingDown : !goingDown;
+  const cls = good ? 'down' : 'up';
+  const arrow = goingDown ? '↓' : '↑';
+  return `<span class="delta ${cls}">${arrow} ${Math.abs(diff).toFixed(decimals)}</span>`;
+}
+
+function renderDeltas(){
+  const el = document.getElementById('deltaList');
+  const msg = document.getElementById('deltaEmptyMsg');
+  el.innerHTML = '';
+  if(history.length === 0){
+    msg.style.display = 'block';
+    return;
+  }
+  msg.style.display = 'none';
+  const last = history[history.length - 1];
+  const live = computeLive();
+  const bb = num('berat');
+
+  const rows = [
+    {name:'Berat Badan', unit:'kg', curr:bb, prev:last.berat, lowerGood:true, dec:1},
+    {name:'IMT', unit:'kg/m²', curr:live.imt, prev:last.imt, lowerGood:null, dec:1},
+    {name:'Lemak Total', unit:'%', curr:num('lemakTotal'), prev:last.lemakTotal, lowerGood:true, dec:1},
+    {name:'Visceral Fat', unit:'', curr:num('visceral'), prev:last.visceral, lowerGood:true, dec:1},
+    {name:'Lingkar Perut', unit:'cm', curr:num('lingkarPerut'), prev:last.lingkarPerut, lowerGood:true, dec:1},
+  ];
+
+  rows.forEach(r=>{
+    if(r.curr == null || r.prev == null) return;
+    const lowerIsGood = r.lowerGood === null ? true : r.lowerGood;
+    const row = document.createElement('div');
+    row.className = 'vital';
+    row.innerHTML = `<div class="vital-name">${r.name}</div>
+      <div class="vital-val" style="font-size:14px;">${r.curr}${r.unit ? ' '+r.unit : ''} ${fmtDelta(r.curr, r.prev, lowerIsGood, r.dec)}</div>`;
+    el.appendChild(row);
+  });
+}
+
+function renderHistoryTable(){
+  const body = document.getElementById('historyBody');
+  const empty = document.getElementById('historyEmpty');
+  body.innerHTML = '';
+  document.getElementById('visitCounter').textContent = history.length + 1;
+
+  if(history.length === 0){
+    empty.style.display = 'block';
+    document.getElementById('historyTable').style.display = 'none';
+    return;
+  }
+  empty.style.display = 'none';
+  document.getElementById('historyTable').style.display = 'table';
+
+  history.slice().reverse().forEach((h, idxRev)=>{
+    const idx = history.length - idxRev;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="num">#${idx}</td>
+      <td>${h.tanggal || '-'}</td>
+      <td class="num">${h.usia ?? '-'}</td>
+      <td class="num">${h.berat ?? '-'}</td>
+      <td class="num">${h.tinggi ?? '-'}</td>
+      <td class="num">${h.imt ? h.imt.toFixed(1) : '-'}</td>
+      <td class="num">${h.lemakTotal ?? '-'}</td>
+      <td class="num">${h.visceral ?? '-'}</td>
+      <td class="num">${h.lingkarPerut ?? '-'}</td>
+      <td><button class="del-btn" data-key="${h.key}">Hapus</button></td>`;
+    body.appendChild(tr);
+  });
+
+  body.querySelectorAll('.del-btn').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const key = btn.dataset.key;
+      try{ await window.storage.delete(key, false); }catch(e){}
+      history = history.filter(h=>h.key !== key);
+      renderHistoryTable();
+      renderDeltas();
+      renderChart();
+    });
+  });
+}
+
+function renderChart(){
+  const area = document.getElementById('chartArea');
+  if(history.length < 2){
+    area.innerHTML = '<div class="empty-state">Grafik akan muncul setelah 2+ kunjungan tersimpan.</div>';
+    return;
+  }
+  const w = 420, h = 180, pad = 32;
+  const data = history.filter(d=>d.berat != null);
+  const weights = data.map(d=>d.berat);
+  const minW = Math.min(...weights) - 1, maxW = Math.max(...weights) + 1;
+  const stepX = (w - pad*2) / (data.length - 1 || 1);
+
+  const xy = data.map((d,i)=>{
+    const x = pad + i*stepX;
+    const y = h - pad - ((d.berat - minW) / (maxW - minW || 1)) * (h - pad*2);
+    return [x,y];
+  });
+
+  const path = xy.map((p,i)=> (i===0?'M':'L') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+  const dots = xy.map((p,i)=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.5" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.5"/>`).join('');
+  const labels = data.map((d,i)=>`<text x="${xy[i][0].toFixed(1)}" y="${h-8}" font-size="9" fill="#93A4AB" text-anchor="middle">#${i+1}</text>`).join('');
+
+  area.innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="100%" style="overflow:visible;">
+    <line x1="${pad}" y1="${h-pad}" x2="${w-pad}" y2="${h-pad}" stroke="#E1EAEE" stroke-width="1"/>
+    <path d="${path}" fill="none" stroke="var(--primary)" stroke-width="2"/>
+    ${dots}
+    ${labels}
+    <text x="${pad}" y="16" font-size="10" fill="#5C7078">Berat badan (kg) per kunjungan</text>
+  </svg>`;
+}
+
+async function loadHistory(){
+  try{
+    const list = await window.storage.list(STORAGE_PREFIX, false);
+    if(!list || !list.keys || list.keys.length === 0){ history = []; }
+    else{
+      const entries = [];
+      for(const key of list.keys){
+        try{
+          const res = await window.storage.get(key, false);
+          if(res && res.value) entries.push(JSON.parse(res.value));
+        }catch(e){}
+      }
+      entries.sort((a,b)=> (a.savedAt||0) - (b.savedAt||0));
+      history = entries;
+    }
+  }catch(e){
+    history = [];
+  }
+  renderHistoryTable();
+  renderDeltas();
+  renderChart();
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2200);
+}
+
+document.getElementById('saveBtn').addEventListener('click', async ()=>{
+  const tb = num('tinggi'), bb = num('berat');
+  if(!tb || !bb){
+    showToast('Isi tinggi dan berat badan terlebih dahulu.');
+    return;
+  }
+  const live = computeLive();
+  const entry = {
+    key: STORAGE_PREFIX + Date.now(),
+    savedAt: Date.now(),
+    nama: document.getElementById('nama').value || null,
+    tanggal: document.getElementById('tanggal').value || null,
+    gender,
+    usia: num('usia'),
+    tinggi: tb,
+    berat: bb,
+    imt: live.imt,
+    bmr: live.bmr,
+    lingkarPerut: num('lingkarPerut'),
+    lla: num('lla'),
+    bodyAge: num('bodyAge'),
+    lemakTotal: num('lemakTotal'),
+    visceral: num('visceral'),
+    scWhole: num('scWhole'), scTrunk: num('scTrunk'), scArms: num('scArms'), scLegs: num('scLegs'),
+    skWhole: num('skWhole'), skTrunk: num('skTrunk'), skArms: num('skArms'), skLegs: num('skLegs'),
+  };
+
+  try{
+    await window.storage.set(entry.key, JSON.stringify(entry), false);
+    history.push(entry);
+    renderHistoryTable();
+    renderDeltas();
+    renderChart();
+    showToast('Data pemeriksaan tersimpan.');
+  }catch(e){
+    showToast('Gagal menyimpan — coba lagi.');
+  }
+});
+
+computeLive();
+loadHistory();
+</script>
+</body>
+</html>
